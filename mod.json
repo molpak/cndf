@@ -1,0 +1,18 @@
+{
+    "geode": "6.1.0",
+    "gd": { "android": "2.2091" },
+    "version": "v0.1.0",
+    "id": "cndf.prediction",
+    "name": "CNDF 2.0",
+    "developer": "CNDF",
+    "description": "Full map pre-calculation and input timing assist. Experimental.",
+    "settings": {
+        "enabled": { "type": "bool", "name": "Enable CNDF", "default": false },
+        "window": { "type": "int", "name": "10F window", "description": "Maximum delay, in frames.", "default": 10, "min": 1, "max": 30 },
+        "risk": { "type": "int", "name": "6F threshold", "default": 6, "min": 1, "max": 30 },
+        "frame-ticks": { "type": "int", "name": "Ticks per F", "description": "1 = 240 TPS frame, 4 = 60 FPS frame.", "default": 1, "min": 1, "max": 4 },
+        "granularity": { "type": "int", "name": "Search step (ticks)", "default": 4, "min": 1, "max": 16 },
+        "horizon": { "type": "int", "name": "Branch depth (ticks)", "default": 120, "min": 30, "max": 480 },
+        "max-states": { "type": "int", "name": "Max states (thousands)", "default": 500, "min": 50, "max": 3000 }
+    }
+}

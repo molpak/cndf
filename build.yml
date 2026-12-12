@@ -1,0 +1,27 @@
+name: Build CNDF (Android)
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [Android64, Android32]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod@main
+        with:
+          target: ${{ matrix.target }}
+          combine: true
+  package:
+    runs-on: ubuntu-latest
+    needs: [build]
+    steps:
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CNDF
+          path: ${{ steps.c.outputs.build-output }}
